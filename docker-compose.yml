@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./api
+    container_name: demo_api
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - ALLOWED_ORIGIN=http://localhost:5173
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    container_name: demo_web
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:4000
+    depends_on:
+      - api
+    restart: unless-stopped
